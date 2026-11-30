@@ -36,6 +36,8 @@ def localized_book_map(db, lang: str) -> dict[int, dict]:
             "genre": b["genre"],
             "name": chosen[0],
             "short_name": chosen[1] or b["osis"],
+            "name_en": nm_map.get("en", (b["osis"],))[0],
+            "name_zh": nm_map.get("zh-HK", nm_map.get("zh", (chosen[0],)))[0],
         }
     return out
 
@@ -85,15 +87,19 @@ def list_books(request: Request, lang: str = Query("en"), translation: str | Non
     bmap = localized_book_map(db, lang)
     if translation:
         ch_rows = db.query_all(
-            "SELECT book_no, COUNT(DISTINCT chapter) AS ch_count FROM verses WHERE translation=? GROUP BY book_no",
+            "SELECT DISTINCT book_no, chapter FROM verses WHERE translation=? ORDER BY book_no, chapter",
             (translation,),
         )
     else:
-        ch_rows = db.query_all("SELECT book_no, COUNT(DISTINCT chapter) AS ch_count FROM verses GROUP BY book_no")
-    ch_map = {int(r["book_no"]): int(r["ch_count"]) for r in ch_rows}
+        ch_rows = db.query_all("SELECT DISTINCT book_no, chapter FROM verses ORDER BY book_no, chapter")
+    ch_lists: dict[int, list[int]] = {}
+    for r in ch_rows:
+        ch_lists.setdefault(int(r["book_no"]), []).append(int(r["chapter"]))
     out = []
     for bno in sorted(bmap.keys()):
         item = dict(bmap[bno])
-        item["available_chapters"] = ch_map.get(bno, 0)
+        chs = ch_lists.get(bno, [])
+        item["available_chapters"] = len(chs)
+        item["chapters_list"] = chs
         out.append(item)
     return {"lang": lang, "books": out}

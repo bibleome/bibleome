@@ -1,7 +1,8 @@
-"""Language-neutral scripture chapter and verse endpoints (with original-language genomics)."""
+"""Language-neutral scripture chapter and verse endpoints (with signals and original-language genomics)."""
 
 from __future__ import annotations
 
+from collections import Counter
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from ..packs import resolve_book_no
@@ -23,19 +24,131 @@ def _pick_translation(db, requested: str | None) -> dict:
     return tr
 
 
+def _compute_passage_signals(
+    db,
+    bno: int,
+    chapter: int,
+    passages: list[dict],
+    m_map: dict[int, dict],
+) -> list[dict]:
+    """Attach deterministic, language-neutral study signal badges to each passage."""
+    if not passages:
+        return []
+
+    xref_rows = db.query_all(
+        "SELECT from_v, to_book, to_ch, to_v, votes FROM cross_refs WHERE from_book=? AND from_ch=?",
+        (bno, chapter),
+    )
+    word_rows = db.query_all(
+        "SELECT verse, strong_no FROM words WHERE book_no=? AND chapter=? AND strong_no IS NOT NULL AND strong_no != ''",
+        (bno, chapter),
+    )
+    pids = [int(p["passage_id"]) for p in passages]
+    oia_pids: set[int] = set()
+    if pids:
+        placeholders = ",".join("?" for _ in pids)
+        oia_rows = db.query_all(
+            f"SELECT DISTINCT passage_id FROM passage_oia WHERE passage_id IN ({placeholders})",
+            pids,
+        )
+        oia_pids = {int(r["passage_id"]) for r in oia_rows}
+
+    is_nt = bno >= 40
+    enriched = []
+    for p in passages:
+        pid = int(p["passage_id"])
+        vs, ve = int(p["v_start"]), int(p["v_end"])
+        signals: list[dict] = []
+
+        # 1. Cross-references & OT quotations (for NT passages)
+        px = [x for x in xref_rows if vs <= int(x["from_v"]) <= ve]
+        if is_nt:
+            ot_refs = [x for x in px if int(x["to_book"]) <= 39]
+            if ot_refs:
+                signals.append({
+                    "key": "ot_quote",
+                    "icon": "🔗",
+                    "level": "confirmed",
+                    "count": len(ot_refs),
+                })
+        if px:
+            signals.append({
+                "key": "xrefs",
+                "icon": "📚",
+                "level": "confirmed",
+                "count": len(px),
+            })
+
+        # 2. High translation loss verses (loss_pct >= 75)
+        loss_hi = [
+            m for vno, m in m_map.items()
+            if vs <= vno <= ve and m.get("loss_pct") is not None and int(m["loss_pct"]) >= 75
+        ]
+        if loss_hi:
+            signals.append({
+                "key": "loss",
+                "icon": "🌡️",
+                "level": "confirmed",
+                "count": len(loss_hi),
+                "max_pct": max(int(m["loss_pct"]) for m in loss_hi),
+            })
+
+        # 3. Cross-translation divergence (xt_var_pct >= 75)
+        xt_hi = [
+            m for vno, m in m_map.items()
+            if vs <= vno <= ve and m.get("xt_var_pct") is not None and int(m["xt_var_pct"]) >= 75
+        ]
+        if xt_hi:
+            signals.append({
+                "key": "xt_var",
+                "icon": "🔀",
+                "level": "confirmed",
+                "count": len(xt_hi),
+                "max_pct": max(int(m["xt_var_pct"]) for m in xt_hi),
+            })
+
+        # 4. Repeated original-language Strong's roots (>=2 occurrences in passage)
+        w_cnt = Counter(w["strong_no"] for w in word_rows if vs <= int(w["verse"]) <= ve)
+        rep_cnt = sum(1 for _, c in w_cnt.items() if c >= 2)
+        if rep_cnt:
+            signals.append({
+                "key": "repeats",
+                "icon": "🔁",
+                "level": "confirmed",
+                "count": rep_cnt,
+            })
+
+        # 5. Imported OIA study notes badge
+        has_oia = pid in oia_pids
+        if has_oia:
+            signals.append({
+                "key": "oia",
+                "icon": "📋",
+                "level": "candidate",
+                "count": 1,
+            })
+
+        item = dict(p)
+        item["signals"] = signals
+        item["has_oia"] = has_oia
+        enriched.append(item)
+    return enriched
+
+
 @router.get("/chapter/{book}/{chapter}")
 def get_chapter(
     book: str,
     chapter: int,
     request: Request,
     translation: str | None = Query(None),
+    trans: str | None = Query(None),
     lang: str | None = Query(None),
 ):
     db = request.app.state.db
     bno = resolve_book_no(book)
     if not bno:
         raise HTTPException(status_code=404, detail=f"Unknown book: {book}")
-    tr = _pick_translation(db, translation)
+    tr = _pick_translation(db, translation or trans)
     ui_lang = lang or tr["lang"]
     binfo = localized_book_map(db, ui_lang).get(bno)
     verses = db.query_all(
@@ -47,17 +160,19 @@ def get_chapter(
             status_code=404,
             detail=f"Chapter {book} {chapter} not found in translation '{tr['code']}'",
         )
-    passages = db.query_all(
+    passages_raw = db.query_all(
         "SELECT passage_id, v_start, v_end, title_json, cut_cue FROM passages "
         "WHERE book_no=? AND chapter=? ORDER BY v_start",
         (bno, chapter),
     )
     metrics = db.query_all(
-        "SELECT verse, loss_pct, ctx_gap_pct, xt_var_pct FROM verse_metrics "
+        "SELECT verse, loss, loss_pct, ctx_gap, ctx_gap_pct, xt_var, xt_var_pct FROM verse_metrics "
         "WHERE book_no=? AND chapter=?",
         (bno, chapter),
     )
     m_map = {int(m["verse"]): m for m in metrics}
+    passages = _compute_passage_signals(db, bno, chapter, passages_raw, m_map)
+
     avail_chapters = [
         int(r["chapter"])
         for r in db.query_all(
@@ -103,13 +218,14 @@ def get_verse(
     verse: int,
     request: Request,
     translation: str | None = Query(None),
+    trans: str | None = Query(None),
     lang: str | None = Query(None),
 ):
     db = request.app.state.db
     bno = resolve_book_no(book)
     if not bno:
         raise HTTPException(status_code=404, detail=f"Unknown book: {book}")
-    tr = _pick_translation(db, translation)
+    tr = _pick_translation(db, translation or trans)
     ui_lang = lang or tr["lang"]
     bmap = localized_book_map(db, ui_lang)
     binfo = bmap.get(bno)
@@ -131,7 +247,6 @@ def get_verse(
         (bno, chapter, verse),
     )
 
-    # Optional language-neutral glosses, alignments, and term collisions (gracefully empty for any new language!)
     glosses = db.query_all(
         "SELECT strong_no, gloss, freq FROM term_glosses WHERE lang=? AND (book_no=0 OR book_no=?) ORDER BY rank_no ASC",
         (ui_lang, bno),

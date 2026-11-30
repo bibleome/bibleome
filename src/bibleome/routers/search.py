@@ -1,4 +1,4 @@
-"""Lexical + optional semantic vector search endpoint."""
+"""Lexical + optional semantic vector + original-language lexicon search endpoint."""
 
 from __future__ import annotations
 
@@ -32,8 +32,17 @@ def search_scripture(
             "mode_used": "strong_lookup",
             "semantic_available": bool(vidx.available),
             "lexicon": lex,
+            "lexicon_hits": [lex] if lex else [],
             "results": [],
         }
+
+    # Matching original-language lexicon entries (always fast & deterministic)
+    like = f"%{term}%"
+    lex_hits = db.query_all(
+        "SELECT strong_no, original, translit, definition FROM lexicon "
+        "WHERE strong_no LIKE ? OR original LIKE ? OR translit LIKE ? OR definition LIKE ? LIMIT 8",
+        (like, like, like, like),
+    )
 
     use_semantic = (mode == "semantic" or mode == "auto") and vidx.available
     if use_semantic:
@@ -59,11 +68,11 @@ def search_scripture(
                 "query": term,
                 "mode_used": "semantic",
                 "semantic_available": True,
+                "lexicon_hits": lex_hits,
                 "results": results,
             }
 
     # Lexical fallback (always available with zero .npy files)
-    like = f"%{term}%"
     if translation:
         rows = db.query_all(
             "SELECT translation, book_no, chapter, verse, text FROM verses "
@@ -92,5 +101,6 @@ def search_scripture(
         "query": term,
         "mode_used": "lexical",
         "semantic_available": bool(vidx.available),
+        "lexicon_hits": lex_hits,
         "results": out,
     }

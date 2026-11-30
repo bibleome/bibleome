@@ -165,12 +165,49 @@ class TestBibleomeCore(unittest.TestCase):
 
     def test_spa_and_locales_served(self) -> None:
         self.assertEqual(self.client.get("/").status_code, 200)
+        self.assertEqual(self.client.head("/").status_code, 200)
+        en_keys = set(self.client.get("/static/locales/en.json").json().keys())
         for loc in ("en", "zh-HK", "ja", "ar"):
             r = self.client.get(f"/static/locales/{loc}.json")
             self.assertEqual(r.status_code, 200)
-            self.assertIn("app_title", r.json())
+            data = r.json()
+            self.assertEqual(set(data.keys()), en_keys, f"Locale key mismatch in {loc}")
+            self.assertIn("legend_loss_title", data)
             if loc == "ar":
-                self.assertEqual(r.json()["dir"], "rtl")
+                self.assertEqual(data["direction"], "rtl")
+
+    def test_passage_signals_and_lexicon_explorer(self) -> None:
+        # Romans 8 should expose computed deterministic passage signals + verse metrics
+        ch = self.client.get("/api/chapter/45/8?trans=cut&lang=zh-HK")
+        self.assertEqual(ch.status_code, 200)
+        body = ch.json()
+        self.assertGreater(len(body["passages"]), 0)
+        first_p = body["passages"][0]
+        self.assertIn("signals", first_p)
+        self.assertGreater(len(first_p["signals"]), 0)
+
+        # Signal drill-down endpoint
+        sig = self.client.get(f"/api/passage/{first_p['passage_id']}/signals?trans=cut&lang=zh-HK")
+        self.assertEqual(sig.status_code, 200)
+        sdata = sig.json()
+        self.assertIn("xrefs", sdata)
+        self.assertIn("loss_verses", sdata)
+        self.assertIn("repeats", sdata)
+
+        # Original terms explorer endpoint + book distribution
+        lx = self.client.get("/api/lexicon?testament=NT&limit=10")
+        self.assertEqual(lx.status_code, 200)
+        items = lx.json()["items"]
+        self.assertGreater(len(items), 0)
+        top_strong = items[0]["strong_no"]
+        det = self.client.get(f"/api/lexicon/{top_strong}?lang=en")
+        self.assertEqual(det.status_code, 200)
+        self.assertGreater(len(det.json()["book_distribution"]), 0)
+
+        # Search endpoint returns lexicon_hits alongside verses
+        sr = self.client.get("/api/search?q=God&translation=web")
+        self.assertEqual(sr.status_code, 200)
+        self.assertIn("lexicon_hits", sr.json())
 
 
 if __name__ == "__main__":

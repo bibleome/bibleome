@@ -1,3 +1,3 @@
-"""Bibleome — open-source multilingual computational Bible engine."""
+"""Bibleome: Open-source multilingual computational Bible research engine."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

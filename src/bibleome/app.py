@@ -37,7 +37,7 @@ def create_app(db_url: str | None = None, vectors_dir: str | None = None) -> Fas
     if os.path.isdir(WEB_DIR):
         app.mount("/static", StaticFiles(directory=WEB_DIR), name="static")
 
-        @app.get("/", include_in_schema=False)
+        @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
         def serve_spa():
             return FileResponse(os.path.join(WEB_DIR, "index.html"))
 
