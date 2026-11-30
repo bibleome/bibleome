@@ -68,7 +68,7 @@ def import_oia(
     if required_key and x_import_key != required_key:
         raise HTTPException(status_code=401, detail="Invalid or missing X-Import-Key header")
 
-    ok, errors = validate_oia_payload(body.content)
+    ok, errors = validate_oia_payload(body.content, lang=body.lang)
     if not ok:
         raise HTTPException(status_code=422, detail={"message": "OIA Schema v1 validation failed", "errors": errors})
 

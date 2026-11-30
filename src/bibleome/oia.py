@@ -4,9 +4,18 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from typing import Any
 
 SCHEMA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "schemas", "oia-v1.schema.json")
+
+# Stray foreign-script guard (catches LLM multilingual token leaks such as Devanagari/Thai/Hangul/Kana inside zh/en OIA)
+_STRAY_SCRIPT_ZH_RE = re.compile(
+    r"[\u3040-\u30ff\uac00-\ud7af\u0900-\u097f\u0980-\u09ff\u0c00-\u0c7f\u0400-\u04ff\u0e00-\u0e7f]+"
+)
+_STRAY_SCRIPT_EN_RE = re.compile(
+    r"[\u0900-\u097f\u0980-\u09ff\u0c00-\u0c7f\u0400-\u04ff\u0e00-\u0e7f]+"
+)
 
 
 def load_oia_schema() -> dict[str, Any]:
@@ -24,7 +33,7 @@ def _check_bcv(obj: Any, path: str, errors: list[str]) -> None:
             errors.append(f"{path}.{key}: must be int in [{lo}, {hi}], got {val!r}")
 
 
-def validate_oia_payload(data: Any) -> tuple[bool, list[str]]:
+def validate_oia_payload(data: Any, lang: str | None = None) -> tuple[bool, list[str]]:
     """Validate an OIA JSON object against Bibleome OIA Schema v1 (zero mandatory external deps)."""
     errors: list[str] = []
     if not isinstance(data, dict):
@@ -126,5 +135,14 @@ def validate_oia_payload(data: Any) -> tuple[bool, list[str]]:
                     continue
                 if "ref" in an:
                     _check_bcv(an["ref"], f"allusion_notes[{i}].ref", errors)
+
+    if lang:
+        low = lang.strip().lower()
+        pat = _STRAY_SCRIPT_ZH_RE if low.startswith("zh") else (_STRAY_SCRIPT_EN_RE if low.startswith("en") else None)
+        if pat is not None:
+            raw = json.dumps(data, ensure_ascii=False)
+            hits = list(dict.fromkeys(pat.findall(raw)))
+            if hits:
+                errors.append(f"unexpected foreign-script tokens for lang '{lang}': {', '.join(hits[:5])}")
 
     return len(errors) == 0, errors

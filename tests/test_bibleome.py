@@ -144,6 +144,17 @@ class TestBibleomeCore(unittest.TestCase):
         bad = self.client.post("/api/oia/import", json={"passage_id": 1, "lang": "en", "content": {"meta": {}}})
         self.assertEqual(bad.status_code, 422)
 
+        # Reject stray foreign-script token leak (Devanagari / Hangul) inside zh-HK OIA
+        with open(os.path.join(FIXTURES_DIR, "oia_sample_zh.json"), encoding="utf-8") as f:
+            leaked = json.load(f)
+        leaked["meta"]["principle"] = leaked["meta"]["principle"] + " दैट 라"
+        bad_script = self.client.post(
+            "/api/oia/import",
+            json={"passage_id": pid, "lang": "zh-HK", "model": "test", "content": leaked},
+        )
+        self.assertEqual(bad_script.status_code, 422)
+        self.assertTrue(any("foreign-script" in e for e in bad_script.json()["detail"]["errors"]))
+
     def test_optional_vectors_degrade_and_activate(self) -> None:
         # Without vectors -> lexical search works
         r1 = self.client.get("/api/search?q=beginning&translation=web")
