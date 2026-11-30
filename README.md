@@ -4,6 +4,7 @@
 
 - **Website**: [bibleome.org](https://bibleome.org)
 - **Live instance**: [bibleome.com](https://bibleome.com)
+- **Open Data Releases**: [github.com/bibleome/bibleome-data](https://github.com/bibleome/bibleome-data)
 - **GitHub Organization**: [github.com/bibleome](https://github.com/bibleome)
 - **Optional Lamellar OIA plate** (zero-hallucination local LLM study runner): [lamellar26/lamellar-pack-bibleome](https://github.com/lamellar26/lamellar-pack-bibleome)
 
@@ -11,7 +12,19 @@
 
 ```bash
 pip install bibleome
+
+# Option A: Bundled 5-chapter Public Domain starter seed (~1 MB)
 bibleome init
+
+# Option B: Full 66-book SQLite database (4 core texts, 445k words, 344k cross-refs, signals, metrics — ~29 MB gzip)
+bibleome init --full
+
+# Optional: Add 9 more Public Domain translations (KJV, ASV, YLT, Darby, BBE, Webster, CUS, CHIUNL, LXX)
+bibleome pack download extra
+
+# Optional: Import verified OIA Schema v1 study snapshots (rolling release)
+bibleome oia import-jsonl https://github.com/bibleome/bibleome-data/releases/latest/download/bibleome-oia-zh.jsonl.gz
+
 bibleome serve
 ```
 

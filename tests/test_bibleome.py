@@ -220,6 +220,76 @@ class TestBibleomeCore(unittest.TestCase):
         self.assertEqual(sr.status_code, 200)
         self.assertIn("lexicon_hits", sr.json())
 
+    def test_v030_open_data_client_full_pack_and_oia_jsonl(self) -> None:
+        import gzip
+        import hashlib
+        from bibleome.data_client import download_and_import_pack, import_oia_jsonl, init_full_db
+
+        # 1. Prepare a miniature core_full.sqlite.gz + extra.pack.gz + manifest.json locally
+        core_gz = os.path.join(self.tmp.name, "core.sqlite.gz")
+        with open(self.db_path, "rb") as fin, gzip.open(core_gz, "wb") as fout:
+            fout.write(fin.read())
+        with open(core_gz, "rb") as f:
+            core_sha = hashlib.sha256(f.read()).hexdigest()
+
+        extra_gz = os.path.join(self.tmp.name, "extra.pack.gz")
+        with gzip.open(extra_gz, "wt", encoding="utf-8") as fout:
+            fout.write(json.dumps({
+                "format": "bibleome-pack-bundle-v1",
+                "license": "Public Domain",
+                "translations": [
+                    {"code": "kjv", "name": "King James Version", "lang": "en", "direction": "ltr", "license": "Public Domain", "source": "PD", "is_original": False}
+                ],
+            }) + "\n")
+            fout.write(json.dumps(["kjv", 1, 1, 1, "In the beginning God created the heaven and the earth."]) + "\n")
+        with open(extra_gz, "rb") as f:
+            extra_sha = hashlib.sha256(f.read()).hexdigest()
+
+        mf_path = os.path.join(self.tmp.name, "manifest.json")
+        with open(mf_path, "w", encoding="utf-8") as f:
+            json.dump({
+                "release_tag": "data-test",
+                "assets": {
+                    "core_full": {"url": core_gz, "sha256": core_sha},
+                    "translations_extra": {"url": extra_gz, "sha256": extra_sha},
+                },
+            }, f)
+
+        # 2. init_full_db verifies SHA256 and extracts cleanly
+        target_db = BibleomeDB(os.path.join(self.tmp.name, "restored.db"))
+        r_full = init_full_db(target_db, manifest_url=mf_path)
+        self.assertTrue(r_full["sha256_verified"])
+        self.assertGreater(r_full["verses"], 300)
+
+        # 3. Checksum mismatch must raise ValueError
+        bad_mf = os.path.join(self.tmp.name, "bad_manifest.json")
+        with open(bad_mf, "w", encoding="utf-8") as f:
+            json.dump({"assets": {"core_full": {"url": core_gz, "sha256": "0" * 64}}}, f)
+        with self.assertRaises(ValueError):
+            init_full_db(BibleomeDB(os.path.join(self.tmp.name, "bad.db")), manifest_url=bad_mf)
+
+        # 4. download_and_import_pack imports extra PD translation
+        r_pack = download_and_import_pack(target_db, "extra", manifest_url=mf_path)
+        self.assertEqual(r_pack["translations_imported"], ["kjv"])
+        self.assertEqual(r_pack["verses_imported"], 1)
+
+        # 5. import_oia_jsonl validates, skips stray-script leaks, and is idempotent
+        with open(os.path.join(FIXTURES_DIR, "oia_sample_zh.json"), encoding="utf-8") as f:
+            good_oia = json.load(f)
+        bad_oia = json.loads(json.dumps(good_oia))
+        bad_oia["meta"]["principle"] += " दैट"
+        oia_gz = os.path.join(self.tmp.name, "oia.jsonl.gz")
+        with gzip.open(oia_gz, "wt", encoding="utf-8") as fout:
+            fout.write(json.dumps({"passage_id": 18255, "lang": "zh-HK", "schema_ver": "v1", "model": "test", "content": good_oia}, ensure_ascii=False) + "\n")
+            fout.write(json.dumps({"passage_id": 18256, "lang": "zh-HK", "schema_ver": "v1", "model": "test", "content": bad_oia}, ensure_ascii=False) + "\n")
+
+        r_oia1 = import_oia_jsonl(target_db, oia_gz)
+        self.assertEqual(r_oia1["inserted"], 1)
+        self.assertEqual(r_oia1["skipped"], 1)
+        r_oia2 = import_oia_jsonl(target_db, oia_gz)
+        self.assertEqual(r_oia2["inserted"], 0)
+        self.assertEqual(r_oia2["updated"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
