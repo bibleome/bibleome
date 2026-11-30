@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bibleome"
+dynamic = ["version"]
+description = "Open-source multilingual computational Bible engine: original Hebrew/Greek genomics, pluggable Translation Packs, optional semantic search, and vendor-neutral OIA study schema."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "The Bibleome Authors"}]
+keywords = ["bible", "biblical-studies", "hebrew", "greek", "strongs", "oia", "usfm", "osis", "fastapi", "sqlite"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Topic :: Religion",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "fastapi>=0.100",
+    "uvicorn>=0.23",
+]
+
+[project.optional-dependencies]
+mysql = ["pymysql>=1.1"]
+vectors = ["numpy>=1.24"]
+dev = ["httpx>=0.25", "jsonschema>=4.18"]
+
+[project.urls]
+Homepage = "https://bibleome.org"
+Demo = "https://bibleome.com"
+Source = "https://github.com/bibleome/bibleome"
+
+[project.scripts]
+bibleome = "bibleome.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["bibleome*"]
+
+[tool.setuptools.package-data]
+bibleome = [
+    "seed/*.json",
+    "schemas/*.json",
+    "web/*",
+    "web/locales/*.json",
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "bibleome.__version__"}

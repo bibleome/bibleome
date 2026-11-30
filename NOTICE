@@ -1,0 +1,23 @@
+Bibleome
+Copyright 2026 The Bibleome Authors
+
+This product includes software developed by the Bibleome open-source project
+(https://github.com/bibleome/bibleome).
+
+Third-party Public Domain & Open-License Biblical Data Attribution:
+- Westminster Leningrad Codex (WLC) & OpenScriptures Hebrew Bible (MorphHB):
+  Open Scriptures Hebrew Bible Project, CC-BY 4.0 (https://github.com/openscriptures/morphhb)
+- OpenGNT (Greek New Testament morphology & lexical data):
+  Eliran Wong / OpenGNT Project, CC-BY-SA 4.0 (https://github.com/eliranwong/OpenGNT)
+- Strong's Hebrew & Greek Lexicon:
+  OpenScriptures / Public Domain
+- Treasury of Scripture Knowledge Cross-References:
+  OpenBible.info, CC-BY 4.0 (https://www.openbible.info/labs/cross-references/)
+- World English Bible (WEB):
+  Public Domain (https://worldenglish.bible/)
+- Chinese Union Version (CUV / 和合本, 1919):
+  Public Domain
+
+Commercial or copyrighted Bible translations are NOT distributed with this
+repository. Users may import their own legally licensed translations locally
+using the Translation Pack protocol (`bibleome import-pack`).

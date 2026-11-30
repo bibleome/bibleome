@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bibleome</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <strong id="t-title">Bibleome</strong>
+      <span id="t-tagline">Open-Source Computational Bible Genomics</span>
+    </div>
+    <div class="controls">
+      <label><span id="t-ui">UI</span>
+        <select id="sel-locale">
+          <option value="en">English</option>
+          <option value="zh-HK">繁體中文</option>
+          <option value="ja">日本語</option>
+          <option value="ar">العربية (RTL)</option>
+        </select>
+      </label>
+      <label><span id="t-tr">Translation</span>
+        <select id="sel-tr"></select>
+      </label>
+      <label><span id="t-book">Book</span>
+        <select id="sel-book"></select>
+      </label>
+      <label><span id="t-ch">Ch</span>
+        <select id="sel-ch"></select>
+      </label>
+    </div>
+  </header>
+
+  <form class="search-bar" id="search-form">
+    <input id="search-input" type="search" placeholder="Search verses or Strong's (e.g. H7225, G3056)...">
+    <button type="submit" id="t-search">Search</button>
+  </form>
+
+  <main class="layout">
+    <section class="pane" id="reader-pane">
+      <h2 id="chapter-heading">Genesis 1</h2>
+      <div id="chapter-notes"></div>
+      <div id="verses-list"></div>
+    </section>
+    <aside class="pane" id="inspector-pane">
+      <div id="inspector-body" class="note">Select a verse to inspect original words.</div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

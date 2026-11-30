@@ -1,0 +1,22 @@
+{
+  "dir": "ltr",
+  "app_title": "Bibleome 聖經基因庫",
+  "tagline": "開源多語言原文研經引擎",
+  "translation": "譯本",
+  "ui_lang": "介面語言",
+  "book": "書卷",
+  "chapter": "章",
+  "search_placeholder": "搜尋經文或 Strong's 編號（如 H7225、G3056）…",
+  "search_btn": "搜尋",
+  "click_verse": "點擊任何一節經文，即可查看希伯來文／希臘文原文拆字、Strong's 詞典與串珠。",
+  "original_words": "原文詞彙分析",
+  "parallel_texts": "平行譯本對照",
+  "cross_refs": "經文串珠",
+  "oia_study": "歸納式研經（OIA）",
+  "no_alignments": "此譯本未安裝字級對齊外掛，已優雅降級為原文詞卡檢視。",
+  "no_oia": "本段暫未匯入 OIA 研經卡；任何模型或腳本皆可依公開 Schema 經 POST /api/oia/import 寫入。",
+  "search_results": "搜尋結果",
+  "mode_lexical": "字面檢索",
+  "mode_semantic": "語義向量檢索",
+  "no_results": "找不到相符經文。"
+}

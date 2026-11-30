@@ -1,0 +1,22 @@
+{
+  "dir": "ltr",
+  "app_title": "Bibleome",
+  "tagline": "オープンソース多言語聖書原語エンジン",
+  "translation": "翻訳",
+  "ui_lang": "表示言語",
+  "book": "書巻",
+  "chapter": "章",
+  "search_placeholder": "聖句または Strong's 番号 (例: H7225, G3056) を検索...",
+  "search_btn": "検索",
+  "click_verse": "節を選択すると、ヘブライ語・ギリシャ語原語、Strong's 辞典、参照聖句を表示します。",
+  "original_words": "原語トークン",
+  "parallel_texts": "並行訳",
+  "cross_refs": "参照聖句",
+  "oia_study": "帰納的聖書研究 (OIA)",
+  "no_alignments": "この翻訳には語句アライメントがないため、原語カード表示にフォールバックしています。",
+  "no_oia": "この箇所の OIA 研究データはまだインポートされていません。",
+  "search_results": "検索結果",
+  "mode_lexical": "語彙検索",
+  "mode_semantic": "セマンティック検索",
+  "no_results": "該当する聖句が見つかりません。"
+}

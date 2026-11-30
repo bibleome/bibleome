@@ -1,0 +1,1172 @@
+{
+  "meta": {
+    "title": "No condemnation, Spirit indwelling",
+    "principle": "Standing before God and the shape of daily life are here traced to an indwelling presence rather than to capacity, and that presence reaches even the mortal body.",
+    "sensitive": 0,
+    "principle_type": "abstracted"
+  },
+  "theses": [
+    {
+      "claim": "One reading of the passage's opening is that οὐδὲν κατάκριμα is stated as a present-tense verdict already in force for those described as ἐν Χριστῷ Ἰησοῦ, not as a future hope.",
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 1
+        }
+      ]
+    },
+    {
+      "claim": "The argument moves by naming what νόμος could not accomplish because of σάρξ, and locating the accomplishment instead in God's sending of his own Υἱὸν.",
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 3
+        },
+        {
+          "b": 48,
+          "c": 3,
+          "v": 21
+        }
+      ]
+    },
+    {
+      "claim": "A reading available from the text is that σάρξ and πνεῦμα are presented not as two parts of a person but as two governing orientations, each with its own φρόνημα and its own outcome.",
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 5
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 6
+        },
+        {
+          "b": 43,
+          "c": 3,
+          "v": 6
+        }
+      ]
+    },
+    {
+      "claim": "The passage grounds belonging to Christ in indwelling rather than in achievement: the test offered is whether Πνεῦμα Θεοῦ οἰκεῖ ἐν ὑμῖν.",
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 9
+        },
+        {
+          "b": 62,
+          "c": 3,
+          "v": 24
+        },
+        {
+          "b": 46,
+          "c": 6,
+          "v": 19
+        }
+      ]
+    },
+    {
+      "claim": "The section ends by extending the Spirit's work from present indwelling to future bodily vivification, tying the believer's σώματα to the God who raised Jesus.",
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 11
+        },
+        {
+          "b": 60,
+          "c": 1,
+          "v": 3
+        },
+        {
+          "b": 52,
+          "c": 4,
+          "v": 14
+        }
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "answer": "The only named person is Ἰησοῦς, who appears as the one in whom believers stand and as the one God raised ἐκ νεκρῶν; God is named as the sender of his own Υἱὸν, and the addressees appear only as ὑμεῖς. The relations are therefore vertical (God, Son, Spirit, addressees) rather than a cast of interacting characters.",
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 1
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 3
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 11
+        }
+      ],
+      "question": "Who are the people in this passage (Jesus), and how are they related?"
+    },
+    {
+      "answer": "One reading takes νῦν as the eschatological present opened by Christ's coming and resurrection, contrasted with a prior era under νόμος and θάνατος; another takes it more narrowly as the moment of the believer's present standing over against the condemnation just argued for in the preceding chapters. The text itself only marks the contrast, not its calendar.",
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 1
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 2
+        },
+        {
+          "b": 45,
+          "c": 6,
+          "v": 7
+        }
+      ],
+      "question": "What point in time do the time markers (νῦν now) refer to?"
+    },
+    {
+      "answer": "ἄρα marks the sentence as a conclusion drawn from something already argued, and the following γάρ in the next verse supplies the ground for that conclusion. Whether the conclusion caps the immediately preceding struggle or the whole preceding argument is disputed, and the text here does not settle it.",
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 1
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 2
+        },
+        {
+          "b": 45,
+          "c": 6,
+          "v": 7
+        }
+      ],
+      "question": "The passage opens with the connective “ἄρα so then”. Why the turn here, and how does it relate to what precedes?"
+    },
+    {
+      "answer": "One way to state it: the Spirit who dwells in believers is what makes the difference between a life under the verdict of θάνατος and a life of ζωὴ καὶ εἰρήνη, and that same Spirit reaches even to the mortal body. Others locate the center rather in the removal of κατάκριμα, with the Spirit material serving as its evidence.",
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 6
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 9
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 11
+        }
+      ],
+      "question": "What is the central idea of this passage?"
+    },
+    {
+      "answer": "A common reading is that the writer is reassuring hearers who know the νόμος cannot be kept διὰ τῆς σαρκός that they nonetheless stand outside condemnation. For hearers who had understood covenant belonging in other terms, the claim that having Πνεῦμα Χριστοῦ is the marker of belonging would have redrawn the boundary.",
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 3
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 4
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 9
+        }
+      ],
+      "question": "What was the author's purpose, and what would it have meant to the original audience?"
+    }
+  ],
+  "glossary": [
+    {
+      "zh": "therefore / so then",
+      "orig": "ἄρα",
+      "strong": "G686"
+    },
+    {
+      "zh": "for",
+      "orig": "γάρ",
+      "strong": "G1063"
+    },
+    {
+      "zh": "but / and",
+      "orig": "δέ",
+      "strong": "G1161"
+    },
+    {
+      "zh": "if",
+      "orig": "εἰ",
+      "strong": "G1487"
+    },
+    {
+      "zh": "if indeed",
+      "orig": "εἴπερ",
+      "strong": "G1512"
+    },
+    {
+      "zh": "that / so that",
+      "orig": "ἵνα",
+      "strong": "G2443"
+    },
+    {
+      "zh": "in",
+      "orig": "ἐν",
+      "strong": "G1722"
+    },
+    {
+      "zh": "from / out of",
+      "orig": "ἐκ",
+      "strong": "G1537"
+    },
+    {
+      "zh": "through / because of",
+      "orig": "διά",
+      "strong": "G1223"
+    },
+    {
+      "zh": "through / because of",
+      "orig": "διὰ",
+      "strong": "G1223"
+    },
+    {
+      "zh": "for / concerning",
+      "orig": "περὶ",
+      "strong": "G4012"
+    },
+    {
+      "zh": "according to",
+      "orig": "κατά",
+      "strong": "G2596"
+    },
+    {
+      "zh": "according to",
+      "orig": "κατὰ",
+      "strong": "G2596"
+    },
+    {
+      "zh": "no / nothing",
+      "orig": "οὐδὲν",
+      "strong": "G3762"
+    },
+    {
+      "zh": "now",
+      "orig": "νῦν",
+      "strong": "G3568"
+    },
+    {
+      "zh": "condemnation",
+      "orig": "κατάκριμα",
+      "strong": "G2631"
+    },
+    {
+      "zh": "he condemned",
+      "orig": "κατέκρινεν",
+      "strong": "G2632"
+    },
+    {
+      "zh": "Christ",
+      "orig": "Χριστῷ",
+      "strong": "G5547"
+    },
+    {
+      "zh": "of Christ",
+      "orig": "Χριστοῦ",
+      "strong": "G5547"
+    },
+    {
+      "zh": "Jesus",
+      "orig": "Ἰησοῦ",
+      "strong": "G2424"
+    },
+    {
+      "zh": "Jesus",
+      "orig": "Ἰησοῦς",
+      "strong": "G2424"
+    },
+    {
+      "zh": "law",
+      "orig": "νόμος",
+      "strong": "G3551"
+    },
+    {
+      "zh": "of the law",
+      "orig": "νόμου",
+      "strong": "G3551"
+    },
+    {
+      "zh": "the",
+      "orig": "ὁ",
+      "strong": "G3588"
+    },
+    {
+      "zh": "of the",
+      "orig": "τοῦ",
+      "strong": "G3588"
+    },
+    {
+      "zh": "the",
+      "orig": "τὸ",
+      "strong": "G3588"
+    },
+    {
+      "zh": "of the",
+      "orig": "τῆς",
+      "strong": "G3588"
+    },
+    {
+      "zh": "the",
+      "orig": "τὰ",
+      "strong": "G3588"
+    },
+    {
+      "zh": "of the Spirit",
+      "orig": "Πνεύματος",
+      "strong": "G4151"
+    },
+    {
+      "zh": "Spirit",
+      "orig": "Πνεῦμα",
+      "strong": "G4151"
+    },
+    {
+      "zh": "spirit / Spirit",
+      "orig": "πνεῦμα",
+      "strong": "G4151"
+    },
+    {
+      "zh": "in the Spirit",
+      "orig": "πνεύματι",
+      "strong": "G4151"
+    },
+    {
+      "zh": "flesh",
+      "orig": "σάρξ",
+      "strong": "G4561"
+    },
+    {
+      "zh": "in flesh",
+      "orig": "σαρκὶ",
+      "strong": "G4561"
+    },
+    {
+      "zh": "of flesh",
+      "orig": "σαρκός",
+      "strong": "G4561"
+    },
+    {
+      "zh": "of the flesh",
+      "orig": "σαρκὸς",
+      "strong": "G4561"
+    },
+    {
+      "zh": "sin",
+      "orig": "ἁμαρτία",
+      "strong": "G266"
+    },
+    {
+      "zh": "of sin",
+      "orig": "ἁμαρτίας",
+      "strong": "G266"
+    },
+    {
+      "zh": "sin",
+      "orig": "ἁμαρτίαν",
+      "strong": "G266"
+    },
+    {
+      "zh": "God",
+      "orig": "Θεόν",
+      "strong": "G2316"
+    },
+    {
+      "zh": "of God",
+      "orig": "Θεοῦ",
+      "strong": "G2316"
+    },
+    {
+      "zh": "Son",
+      "orig": "Υἱὸν",
+      "strong": "G5207"
+    },
+    {
+      "zh": "of death",
+      "orig": "θανάτου",
+      "strong": "G2288"
+    },
+    {
+      "zh": "death",
+      "orig": "θάνατος",
+      "strong": "G2288"
+    },
+    {
+      "zh": "life",
+      "orig": "ζωή",
+      "strong": "G2222"
+    },
+    {
+      "zh": "life",
+      "orig": "ζωὴ",
+      "strong": "G2222"
+    },
+    {
+      "zh": "peace",
+      "orig": "εἰρήνη",
+      "strong": "G1515"
+    },
+    {
+      "zh": "and",
+      "orig": "καὶ",
+      "strong": "G2532"
+    },
+    {
+      "zh": "hostility",
+      "orig": "ἔχθρα",
+      "strong": "G2189"
+    },
+    {
+      "zh": "toward",
+      "orig": "εἰς",
+      "strong": "G1519"
+    },
+    {
+      "zh": "mind / mindset",
+      "orig": "φρόνημα",
+      "strong": "G5427"
+    },
+    {
+      "zh": "they set their minds",
+      "orig": "φρονοῦσιν",
+      "strong": "G5426"
+    },
+    {
+      "zh": "to be able",
+      "orig": "δύναμαι",
+      "strong": "G1410"
+    },
+    {
+      "zh": "it can",
+      "orig": "δύναται",
+      "strong": "G1410"
+    },
+    {
+      "zh": "they can",
+      "orig": "δύνανται",
+      "strong": "G1410"
+    },
+    {
+      "zh": "not",
+      "orig": "οὐ",
+      "strong": "G3756"
+    },
+    {
+      "zh": "neither",
+      "orig": "οὐδὲ",
+      "strong": "G3761"
+    },
+    {
+      "zh": "it is subject",
+      "orig": "ὑποτάσσεται",
+      "strong": "G5293"
+    },
+    {
+      "zh": "he set free",
+      "orig": "ἠλευθέρωσέν",
+      "strong": "G1659"
+    },
+    {
+      "zh": "you",
+      "orig": "σε",
+      "strong": "G4771"
+    },
+    {
+      "zh": "you",
+      "orig": "Ὑμεῖς",
+      "strong": "G4771"
+    },
+    {
+      "zh": "in you",
+      "orig": "ὑμῖν",
+      "strong": "G4771"
+    },
+    {
+      "zh": "in us",
+      "orig": "ἡμῖν",
+      "strong": "G1473"
+    },
+    {
+      "zh": "dwells",
+      "orig": "οἰκεῖ",
+      "strong": "G3611"
+    },
+    {
+      "zh": "dwelling in",
+      "orig": "ἐνοικοῦντος",
+      "strong": "G1774"
+    },
+    {
+      "zh": "ordinance",
+      "orig": "δικαίωμα",
+      "strong": "G1345"
+    },
+    {
+      "zh": "might be fulfilled",
+      "orig": "πληρωθῇ",
+      "strong": "G4137"
+    },
+    {
+      "zh": "who walk",
+      "orig": "περιπατοῦσιν",
+      "strong": "G4043"
+    },
+    {
+      "zh": "body",
+      "orig": "σῶμα",
+      "strong": "G4983"
+    },
+    {
+      "zh": "bodies",
+      "orig": "σώματα",
+      "strong": "G4983"
+    },
+    {
+      "zh": "dead",
+      "orig": "νεκρὸν",
+      "strong": "G3498"
+    },
+    {
+      "zh": "the dead",
+      "orig": "νεκρῶν",
+      "strong": "G3498"
+    },
+    {
+      "zh": "mortal",
+      "orig": "θνητὰ",
+      "strong": "G2349"
+    },
+    {
+      "zh": "will give life",
+      "orig": "ζωοποιήσει",
+      "strong": "G2227"
+    },
+    {
+      "zh": "on the one hand",
+      "orig": "μὲν",
+      "strong": "G3303"
+    }
+  ],
+  "segments": [
+    {
+      "why": "A conclusion is stated and then supported by two γάρ clauses that run until the ἵνα purpose clause closes the unit.",
+      "basis": "rhetoric",
+      "level": 1,
+      "title": "No condemnation, and its ground",
+      "v_end": 4,
+      "v_start": 1
+    },
+    {
+      "why": "The verdict is stated and immediately grounded in a completed act of liberation described with an aorist.",
+      "basis": "semantic",
+      "level": 2,
+      "title": "The verdict and the freeing",
+      "v_end": 2,
+      "v_start": 1
+    },
+    {
+      "why": "The focus shifts from the believer's status to God's action, naming the sending of the Son as what the law lacked power to do.",
+      "basis": "semantic",
+      "level": 2,
+      "title": "What law could not do",
+      "v_end": 4,
+      "v_start": 3
+    },
+    {
+      "why": "A block of balanced flesh/spirit antitheses with no second-person address, ending when the pairing collapses into flesh alone.",
+      "basis": "rhetoric",
+      "level": 1,
+      "title": "Two mindsets, two outcomes",
+      "v_end": 8,
+      "v_start": 5
+    },
+    {
+      "why": "Both verses keep the symmetrical pattern, moving from what each side thinks to what each side yields.",
+      "basis": "rhetoric",
+      "level": 2,
+      "title": "Mindset paired with outcome",
+      "v_end": 6,
+      "v_start": 5
+    },
+    {
+      "why": "The symmetry drops away and only the flesh is described, twice with δύναμαι negated.",
+      "basis": "semantic",
+      "level": 2,
+      "title": "The flesh side alone",
+      "v_end": 8,
+      "v_start": 7
+    },
+    {
+      "why": "Ὑμεῖς marks a turn to direct address, and three conditional clauses replace the antithetical pattern.",
+      "basis": "speech",
+      "level": 1,
+      "title": "You, and the Spirit who dwells",
+      "v_end": 11,
+      "v_start": 9
+    },
+    {
+      "why": "This verse alone frames indwelling as the criterion, stated positively and then negatively.",
+      "basis": "semantic",
+      "level": 2,
+      "title": "The test of belonging",
+      "v_end": 9,
+      "v_start": 9
+    },
+    {
+      "why": "The horizon moves from a present state of the body to a future ζωοποιήσει, the passage's only future verb.",
+      "basis": "time",
+      "level": 2,
+      "title": "From dead body to raised body",
+      "v_end": 11,
+      "v_start": 10
+    }
+  ],
+  "tensions": [
+    {
+      "issue": "What does ὁ νόμος τοῦ Πνεύματος in v.2 refer to?",
+      "positions": [
+        {
+          "reading": "One reading takes νόμος here in a figurative sense — a governing principle or power, set against another such principle called τοῦ θανάτου — so that no reference to Moses is intended.",
+          "support": [
+            {
+              "b": 45,
+              "c": 8,
+              "v": 2
+            },
+            {
+              "b": 45,
+              "c": 6,
+              "v": 7
+            }
+          ],
+          "tradition": "reformed"
+        },
+        {
+          "reading": "Another reading keeps νόμος as the Mosaic law throughout, so that the same law becomes life-giving when handled by the Spirit rather than διὰ τῆς σαρκός.",
+          "support": [
+            {
+              "b": 45,
+              "c": 8,
+              "v": 2
+            },
+            {
+              "b": 45,
+              "c": 8,
+              "v": 3
+            },
+            {
+              "b": 48,
+              "c": 3,
+              "v": 21
+            }
+          ],
+          "tradition": "new_perspective"
+        },
+        {
+          "reading": "A third reading treats νόμος in v.2 as the new covenant order itself, in which the commandment is written internally rather than externally, and so the contrast is between two covenantal administrations.",
+          "support": [
+            {
+              "b": 45,
+              "c": 8,
+              "v": 2
+            },
+            {
+              "b": 45,
+              "c": 8,
+              "v": 4
+            },
+            {
+              "b": 26,
+              "c": 18,
+              "v": 17
+            }
+          ],
+          "tradition": "covenant"
+        }
+      ]
+    },
+    {
+      "issue": "How is τὸ δικαίωμα τοῦ νόμου πληρωθῇ ἐν ἡμῖν in v.4 fulfilled?",
+      "positions": [
+        {
+          "reading": "One reading takes the passive πληρωθῇ as fulfilment accomplished by Christ and reckoned to believers, so that ἐν ἡμῖν means 'in our case' rather than 'by our doing'.",
+          "support": [
+            {
+              "b": 45,
+              "c": 8,
+              "v": 3
+            },
+            {
+              "b": 45,
+              "c": 8,
+              "v": 4
+            }
+          ],
+          "tradition": "reformed"
+        },
+        {
+          "reading": "Another reading takes ἐν ἡμῖν as actual Spirit-produced obedience in those who περιπατοῦσιν κατὰ πνεῦμα, so the law's requirement is genuinely lived out.",
+          "support": [
+            {
+              "b": 45,
+              "c": 8,
+              "v": 4
+            },
+            {
+              "b": 45,
+              "c": 8,
+              "v": 5
+            }
+          ],
+          "tradition": "wesleyan"
+        },
+        {
+          "reading": "A third reading resists the either/or, holding that the ordinance is met in the believer as one incorporated into Christ, so that imputation and transformation are not separable moments.",
+          "support": [
+            {
+              "b": 45,
+              "c": 8,
+              "v": 4
+            },
+            {
+              "b": 45,
+              "c": 8,
+              "v": 10
+            },
+            {
+              "b": 51,
+              "c": 3,
+              "v": 3
+            }
+          ],
+          "tradition": "orthodox"
+        }
+      ]
+    },
+    {
+      "issue": "Do vv.7-8 describe an inability that is total, or one that can be overcome?",
+      "positions": [
+        {
+          "reading": "One reading takes οὐδὲ γὰρ δύναται and οὐ δύνανται as absolute: the φρόνημα τῆς σαρκὸς is ἔχθρα εἰς Θεόν and no capacity for pleasing God remains apart from a prior divine work.",
+          "support": [
+            {
+              "b": 45,
+              "c": 8,
+              "v": 7
+            },
+            {
+              "b": 45,
+              "c": 8,
+              "v": 8
+            }
+          ],
+          "tradition": "reformed"
+        },
+        {
+          "reading": "Another reading grants the inability as real but holds it to be relieved by grace extended to all, so the impossibility describes the unaided condition rather than a fixed destiny.",
+          "support": [
+            {
+              "b": 45,
+              "c": 8,
+              "v": 8
+            },
+            {
+              "b": 45,
+              "c": 8,
+              "v": 9
+            }
+          ],
+          "tradition": "arminian"
+        },
+        {
+          "reading": "A third reading hears the inability as descriptive of a mode of existence rather than of individuals: to be ἐν σαρκὶ is by definition not to please God, and the point is the definition, not a census of who is trapped.",
+          "support": [
+            {
+              "b": 45,
+              "c": 8,
+              "v": 8
+            },
+            {
+              "b": 43,
+              "c": 3,
+              "v": 6
+            }
+          ],
+          "tradition": "critical"
+        }
+      ]
+    },
+    {
+      "issue": "In v.10, is τὸ πνεῦμα the human spirit or the Holy Spirit?",
+      "positions": [
+        {
+          "reading": "One reading takes τὸ πνεῦμα as the human spirit, parallel to τὸ σῶμα in the same μὲν/δὲ pair, so the verse contrasts two aspects of the person.",
+          "support": [
+            {
+              "b": 45,
+              "c": 8,
+              "v": 10
+            },
+            {
+              "b": 43,
+              "c": 3,
+              "v": 6
+            }
+          ],
+          "tradition": "patristic"
+        },
+        {
+          "reading": "Another reading takes it as the indwelling Spirit, since every other πνεῦμα in the immediate context is divine, making the clause a statement about the Spirit as ζωή rather than about human anthropology.",
+          "support": [
+            {
+              "b": 45,
+              "c": 8,
+              "v": 9
+            },
+            {
+              "b": 45,
+              "c": 8,
+              "v": 10
+            },
+            {
+              "b": 45,
+              "c": 8,
+              "v": 11
+            }
+          ],
+          "tradition": "evangelical"
+        },
+        {
+          "reading": "A third reading treats the ambiguity as deliberate, since the passage has just fused the two by saying the Spirit οἰκεῖ ἐν ὑμῖν, and the writer may not be drawing the line the later question wants drawn.",
+          "support": [
+            {
+              "b": 45,
+              "c": 8,
+              "v": 9
+            },
+            {
+              "b": 45,
+              "c": 8,
+              "v": 10
+            },
+            {
+              "b": 46,
+              "c": 6,
+              "v": 19
+            }
+          ],
+          "tradition": "critical"
+        }
+      ]
+    },
+    {
+      "issue": "Does ζωοποιήσει τὰ θνητὰ σώματα in v.11 mean future bodily resurrection or present moral vivification?",
+      "positions": [
+        {
+          "reading": "One reading takes the future ζωοποιήσει together with ἐκ νεκρῶν as bodily resurrection still awaited, matching the pattern of Christ's own raising.",
+          "support": [
+            {
+              "b": 45,
+              "c": 8,
+              "v": 11
+            },
+            {
+              "b": 52,
+              "c": 4,
+              "v": 14
+            },
+            {
+              "b": 60,
+              "c": 1,
+              "v": 3
+            }
+          ],
+          "tradition": "evangelical"
+        },
+        {
+          "reading": "Another reading, noting that the body was just called νεκρὸν διὰ ἁμαρτίαν, hears a present enlivening of mortal existence through the ἐνοικοῦντος Πνεύματος, with resurrection as the horizon rather than the sole referent.",
+          "support": [
+            {
+              "b": 45,
+              "c": 8,
+              "v": 10
+            },
+            {
+              "b": 45,
+              "c": 8,
+              "v": 11
+            },
+            {
+              "b": 51,
+              "c": 3,
+              "v": 3
+            }
+          ],
+          "tradition": "pentecostal"
+        },
+        {
+          "reading": "A third reading holds both without ranking them, since the same Spirit named as indwelling now is named as the agent then, and the sentence does not separate the two.",
+          "support": [
+            {
+              "b": 45,
+              "c": 8,
+              "v": 11
+            },
+            {
+              "b": 60,
+              "c": 1,
+              "v": 21
+            }
+          ],
+          "tradition": "lutheran"
+        }
+      ]
+    }
+  ],
+  "layer_notes": {
+    "cues": "Four consecutive γάρ chain vv.2-7 as stacked grounds, then δέ and εἰ turn the argument toward the addressees.",
+    "seven": "No place and only one named person: this is argument, not narrative, with a single time marker anchoring it.",
+    "repeats": "σάρξ and πνεῦμα are set as an opposed pair running the whole span, while νόμος and ἁμαρτία cluster in vv.2-4 and drop out after."
+  },
+  "applications": [
+    {
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 1
+        },
+        {
+          "b": 45,
+          "c": 6,
+          "v": 7
+        }
+      ],
+      "for_whom": "People who keep re-opening a question of their own standing that they believe has already been answered",
+      "question": "Where does the difference lie between remembering a verdict and re-earning it?",
+      "principle": "A verdict already rendered can be received as settled rather than continually re-litigated."
+    },
+    {
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 5
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 6
+        }
+      ],
+      "for_whom": "Anyone taking stock of habitual attention rather than isolated actions",
+      "question": "What does a week's worth of habitual attention suggest about direction, and what would count as evidence either way?",
+      "principle": "What a person's mind habitually settles on is treated here as an indicator of direction rather than as a trivial preference."
+    },
+    {
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 9
+        },
+        {
+          "b": 62,
+          "c": 3,
+          "v": 24
+        }
+      ],
+      "for_whom": "Those whose sense of belonging to God rises and falls with their own performance",
+      "question": "If belonging rested on indwelling rather than output, what in a person's self-assessment would need rewording?",
+      "principle": "Belonging can be grounded in a presence that indwells rather than in a performance that is measured."
+    }
+  ],
+  "observations": [
+    {
+      "kind": "contrast",
+      "point": "Verses 5-8 are built as a chain of paired clauses in which every σάρξ term is immediately answered by a πνεῦμα term, then vv.7-8 break the pattern by giving the flesh side alone.",
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 5
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 6
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 7
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 8
+        }
+      ]
+    },
+    {
+      "kind": "grammar",
+      "point": "The grammatical person shifts three times: σε in v.2, ἡμῖν in v.4, then Ὑμεῖς from v.9 onward, which stays second-person to the end.",
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 2
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 4
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 9
+        }
+      ]
+    },
+    {
+      "kind": "order",
+      "point": "The main verbs move from aorist (ἠλευθέρωσέν, κατέκρινεν) through a run of presents (φρονοῦσιν, ὑποτάσσεται, οἰκεῖ) to a single future (ζωοποιήσει) at the very end.",
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 2
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 3
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 5
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 11
+        }
+      ]
+    },
+    {
+      "kind": "structure",
+      "point": "Verses 9-11 stack three conditional clauses (εἴπερ, εἰ δέ, εἰ δέ) in a row, each testing the same thing from a different angle.",
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 9
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 10
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 11
+        }
+      ]
+    },
+    {
+      "kind": "omission",
+      "point": "Nothing is commanded anywhere in these eleven verses — there is no imperative, only indicatives, participles and conditionals, even where behaviour (περιπατοῦσιν) is described.",
+      "support": [
+        {
+          "b": 45,
+          "c": 8,
+          "v": 4
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 9
+        },
+        {
+          "b": 45,
+          "c": 8,
+          "v": 11
+        }
+      ]
+    }
+  ],
+  "allusion_notes": [
+    {
+      "ref": {
+        "b": 23,
+        "c": 11,
+        "v": 1
+      },
+      "note": "This looks like a thematic resonance rather than a citation: it shares the motif of a Spirit-endowed descendant, but nothing in Romans 8:1-11 quotes or reworks its wording."
+    },
+    {
+      "ref": {
+        "b": 26,
+        "c": 18,
+        "v": 17
+      },
+      "note": "The relation is contrastive: there life follows from walking in the statutes, whereas here the νόμος is said to be weakened διὰ τῆς σαρκός."
+    },
+    {
+      "ref": {
+        "b": 20,
+        "c": 10,
+        "v": 1
+      },
+      "note": "The link is semantic proximity around wisdom and a son rather than a real echo; the vocabulary of Romans 8:1-11 does not pick it up."
+    },
+    {
+      "ref": {
+        "b": 2,
+        "c": 30,
+        "v": 29
+      },
+      "note": "This appears to be a weak lexical match around holiness and contact; the passage's own logic runs through indwelling rather than transferred sanctity."
+    },
+    {
+      "ref": {
+        "b": 3,
+        "c": 19,
+        "v": 25
+      },
+      "note": "Any connection is thematic at best — fruitfulness after a period of waiting — and does not map onto the σάρξ/πνεῦμα contrast structuring this passage."
+    }
+  ]
+}

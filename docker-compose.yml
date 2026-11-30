@@ -1,0 +1,17 @@
+services:
+  bibleome:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - BIBLEOME_DB_URL=sqlite:////data/bibleome.db
+      # Optional: set BIBLEOME_IMPORT_KEY to protect POST /api/oia/import
+      # - BIBLEOME_IMPORT_KEY=change-me
+      # Optional: switch to MySQL instead of SQLite:
+      # - BIBLEOME_DB_URL=mysql://user:pass@mysql:3306/bibleome
+    volumes:
+      - bibleome_data:/data
+    restart: unless-stopped
+
+volumes:
+  bibleome_data:

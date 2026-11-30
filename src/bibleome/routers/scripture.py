@@ -1,0 +1,192 @@
+"""Language-neutral scripture chapter and verse endpoints (with original-language genomics)."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, HTTPException, Query, Request
+
+from ..packs import resolve_book_no
+from .system import localized_book_map
+
+router = APIRouter(prefix="/api", tags=["scripture"])
+
+
+def _pick_translation(db, requested: str | None) -> dict:
+    if requested:
+        tr = db.query_one("SELECT * FROM translations WHERE code=?", (requested.lower(),))
+        if tr:
+            return tr
+    tr = db.query_one("SELECT * FROM translations WHERE is_original=0 ORDER BY code ASC LIMIT 1")
+    if not tr:
+        tr = db.query_one("SELECT * FROM translations ORDER BY code ASC LIMIT 1")
+    if not tr:
+        raise HTTPException(status_code=404, detail="No translations loaded in database")
+    return tr
+
+
+@router.get("/chapter/{book}/{chapter}")
+def get_chapter(
+    book: str,
+    chapter: int,
+    request: Request,
+    translation: str | None = Query(None),
+    lang: str | None = Query(None),
+):
+    db = request.app.state.db
+    bno = resolve_book_no(book)
+    if not bno:
+        raise HTTPException(status_code=404, detail=f"Unknown book: {book}")
+    tr = _pick_translation(db, translation)
+    ui_lang = lang or tr["lang"]
+    binfo = localized_book_map(db, ui_lang).get(bno)
+    verses = db.query_all(
+        "SELECT verse, text FROM verses WHERE translation=? AND book_no=? AND chapter=? ORDER BY verse",
+        (tr["code"], bno, chapter),
+    )
+    if not verses:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Chapter {book} {chapter} not found in translation '{tr['code']}'",
+        )
+    passages = db.query_all(
+        "SELECT passage_id, v_start, v_end, title_json, cut_cue FROM passages "
+        "WHERE book_no=? AND chapter=? ORDER BY v_start",
+        (bno, chapter),
+    )
+    metrics = db.query_all(
+        "SELECT verse, loss_pct, ctx_gap_pct, xt_var_pct FROM verse_metrics "
+        "WHERE book_no=? AND chapter=?",
+        (bno, chapter),
+    )
+    m_map = {int(m["verse"]): m for m in metrics}
+    avail_chapters = [
+        int(r["chapter"])
+        for r in db.query_all(
+            "SELECT DISTINCT chapter FROM verses WHERE translation=? AND book_no=? ORDER BY chapter",
+            (tr["code"], bno),
+        )
+    ]
+    align_cnt = db.query_one(
+        "SELECT COUNT(*) AS c FROM word_alignments WHERE translation=? AND book_no=? AND chapter=?",
+        (tr["code"], bno, chapter),
+    )
+    return {
+        "book": binfo,
+        "chapter": chapter,
+        "available_chapters": avail_chapters,
+        "translation": {
+            "code": tr["code"],
+            "name": tr["name"],
+            "lang": tr["lang"],
+            "direction": tr["direction"],
+            "license": tr["license"],
+        },
+        "verses": [
+            {
+                "verse": int(v["verse"]),
+                "text": v["text"],
+                "metrics": m_map.get(int(v["verse"])),
+            }
+            for v in verses
+        ],
+        "passages": passages,
+        "degraded": {
+            "word_alignments_available": bool(align_cnt and int(align_cnt["c"]) > 0),
+            "metrics_available": len(metrics) > 0,
+        },
+    }
+
+
+@router.get("/verse/{book}/{chapter}/{verse}")
+def get_verse(
+    book: str,
+    chapter: int,
+    verse: int,
+    request: Request,
+    translation: str | None = Query(None),
+    lang: str | None = Query(None),
+):
+    db = request.app.state.db
+    bno = resolve_book_no(book)
+    if not bno:
+        raise HTTPException(status_code=404, detail=f"Unknown book: {book}")
+    tr = _pick_translation(db, translation)
+    ui_lang = lang or tr["lang"]
+    bmap = localized_book_map(db, ui_lang)
+    binfo = bmap.get(bno)
+
+    all_texts = db.query_all(
+        "SELECT v.translation, v.text, t.name, t.lang, t.direction, t.is_original "
+        "FROM verses v LEFT JOIN translations t ON v.translation = t.code "
+        "WHERE v.book_no=? AND v.chapter=? AND v.verse=? ORDER BY t.is_original ASC, v.translation ASC",
+        (bno, chapter, verse),
+    )
+    if not all_texts:
+        raise HTTPException(status_code=404, detail=f"Verse {book} {chapter}:{verse} not found")
+
+    words = db.query_all(
+        "SELECT w.word_id, w.source, w.position, w.surface, w.lemma, w.strong_no, w.morph, w.translit, "
+        "l.original AS lex_original, l.definition AS lex_definition "
+        "FROM words w LEFT JOIN lexicon l ON w.strong_no = l.strong_no "
+        "WHERE w.book_no=? AND w.chapter=? AND w.verse=? ORDER BY w.position",
+        (bno, chapter, verse),
+    )
+
+    # Optional language-neutral glosses, alignments, and term collisions (gracefully empty for any new language!)
+    glosses = db.query_all(
+        "SELECT strong_no, gloss, freq FROM term_glosses WHERE lang=? AND (book_no=0 OR book_no=?) ORDER BY rank_no ASC",
+        (ui_lang, bno),
+    )
+    g_map: dict[str, list[str]] = {}
+    for g in glosses:
+        g_map.setdefault(g["strong_no"], []).append(g["gloss"])
+
+    aligns = db.query_all(
+        "SELECT word_id, span_text, span_start, span_end, src FROM word_alignments "
+        "WHERE translation=? AND book_no=? AND chapter=? AND verse=?",
+        (tr["code"], bno, chapter, verse),
+    )
+    a_map = {int(a["word_id"]): a for a in aligns}
+
+    collisions = db.query_all(
+        "SELECT rendered_term, strongs, conf FROM term_collisions "
+        "WHERE translation=? AND book_no=? AND chapter=? AND verse=?",
+        (tr["code"], bno, chapter, verse),
+    )
+
+    for w in words:
+        w["glosses"] = g_map.get(w["strong_no"], [])[:5]
+        w["alignment"] = a_map.get(int(w["word_id"]))
+
+    xrefs = db.query_all(
+        "SELECT to_book, to_ch, to_v, to_v_end, votes FROM cross_refs "
+        "WHERE from_book=? AND from_ch=? AND from_v=? ORDER BY votes DESC LIMIT 20",
+        (bno, chapter, verse),
+    )
+    for x in xrefs:
+        tb = bmap.get(int(x["to_book"]))
+        x["to_book_name"] = tb["name"] if tb else str(x["to_book"])
+
+    metrics = db.query_one(
+        "SELECT loss, loss_pct, ctx_gap, ctx_gap_pct, xt_var, xt_var_pct FROM verse_metrics "
+        "WHERE book_no=? AND chapter=? AND verse=?",
+        (bno, chapter, verse),
+    )
+
+    primary = next((t for t in all_texts if t["translation"] == tr["code"]), all_texts[0])
+    return {
+        "ref": f"{binfo['name'] if binfo else book} {chapter}:{verse}",
+        "book": binfo,
+        "chapter": chapter,
+        "verse": verse,
+        "primary": primary,
+        "translations": all_texts,
+        "words": words,
+        "cross_refs": xrefs,
+        "term_collisions": collisions,
+        "metrics": metrics,
+        "degraded": {
+            "has_words": len(words) > 0,
+            "has_glosses": any(w["glosses"] for w in words),
+            "has_alignments": len(aligns) > 0,
+        },
+    }

@@ -1,0 +1,22 @@
+{
+  "dir": "ltr",
+  "app_title": "Bibleome",
+  "tagline": "Open-Source Computational Bible Genomics",
+  "translation": "Translation",
+  "ui_lang": "UI Language",
+  "book": "Book",
+  "chapter": "Chapter",
+  "search_placeholder": "Search verses or Strong's (e.g. H7225, G3056)...",
+  "search_btn": "Search",
+  "click_verse": "Select any verse to inspect original Hebrew/Greek words, Strong's lexicon, and cross-references.",
+  "original_words": "Original-Language Words",
+  "parallel_texts": "Parallel Translations",
+  "cross_refs": "Cross-References",
+  "oia_study": "Inductive Study (OIA)",
+  "no_alignments": "Word-level alignment pack not installed for this translation — showing clean interlinear word cards.",
+  "no_oia": "No OIA study imported for this passage yet. Any LLM or script can submit validated JSON via POST /api/oia/import.",
+  "search_results": "Search Results",
+  "mode_lexical": "Lexical search",
+  "mode_semantic": "Semantic vector search",
+  "no_results": "No matching verses found."
+}
