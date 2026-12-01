@@ -53,8 +53,12 @@ button{font-family:inherit}
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:9px 0;
 }
 .shellbar .wrap{display:flex;gap:10px;align-items:center}
-.sbrand{font-weight:850;font-size:18px;color:var(--ink);white-space:nowrap;letter-spacing:-.02em}
-.sbrand span{color:var(--accent)}
+.sbrand{display:inline-flex;align-items:center;gap:8px;font-weight:850;font-size:18px;color:var(--ink);white-space:nowrap;letter-spacing:-.02em}
+.sbrand em{font-style:normal;color:var(--accent)}
+.sbrand-mark{width:24px;height:24px;border-radius:6px;display:block;flex:none}
+.sbrand-light{display:none}
+html.light .sbrand-dark{display:none}
+html.light .sbrand-light{display:block}
 .ombox{flex:1;position:relative;min-width:0}
 #omni{
   width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:999px;

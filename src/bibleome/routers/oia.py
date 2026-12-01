@@ -29,9 +29,20 @@ def get_oia_schema():
 
 
 @router.get("/{passage_id}")
-def get_oia(passage_id: int, request: Request, lang: str | None = Query(None)):
+def get_oia(
+    passage_id: int,
+    request: Request,
+    lang: str | None = Query(None),
+    oia_id: int | None = Query(None),
+):
     db = request.app.state.db
-    if lang:
+    if oia_id is not None:
+        row = db.query_one(
+            "SELECT oia_id, passage_id, lang, schema_ver, model, content_json, citations_ok, created_at "
+            "FROM passage_oia WHERE passage_id=? AND oia_id=? LIMIT 1",
+            (passage_id, oia_id),
+        )
+    elif lang:
         row = db.query_one(
             "SELECT oia_id, passage_id, lang, schema_ver, model, content_json, citations_ok, created_at "
             "FROM passage_oia WHERE passage_id=? AND lang=? ORDER BY oia_id DESC LIMIT 1",
@@ -45,6 +56,22 @@ def get_oia(passage_id: int, request: Request, lang: str | None = Query(None)):
         )
     if not row:
         raise HTTPException(status_code=404, detail=f"No OIA study found for passage_id={passage_id}")
+
+    ver_rows = db.query_all(
+        "SELECT oia_id, lang, schema_ver, model, created_at "
+        "FROM passage_oia WHERE passage_id=? AND lang=? ORDER BY oia_id DESC",
+        (passage_id, row["lang"]),
+    )
+    versions = [
+        {
+            "oia_id": int(v["oia_id"]),
+            "lang": v["lang"],
+            "schema_ver": v["schema_ver"],
+            "model": v["model"],
+            "created_at": str(v["created_at"]),
+        }
+        for v in ver_rows
+    ]
     return {
         "oia_id": row["oia_id"],
         "passage_id": int(row["passage_id"]),
@@ -53,6 +80,7 @@ def get_oia(passage_id: int, request: Request, lang: str | None = Query(None)):
         "model": row["model"],
         "citations_ok": bool(row["citations_ok"]),
         "created_at": str(row["created_at"]),
+        "versions": versions,
         "content": json.loads(row["content_json"]),
     }
 

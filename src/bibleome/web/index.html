@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Bibleome — Open-Source Computational Bible Study</title>
-  <link rel="stylesheet" href="/static/style.css?v=0.2.0">
+  <link rel="icon" type="image/svg+xml" href="/static/brand/favicon-dark.svg" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="/static/brand/favicon-light.svg" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/svg+xml" href="/static/brand/favicon-dark.svg">
+  <link rel="stylesheet" href="/static/style.css?v=0.3.1">
   <script>
     (function () {
       var t = localStorage.getItem("bib_theme") || "auto";
@@ -16,7 +19,7 @@
 <body>
   <header class="shellbar">
     <div class="wrap">
-      <a class="sbrand" href="#/" id="brandLink">Bible<span>ome</span></a>
+      <a class="sbrand" href="#/" id="brandLink"><img class="sbrand-mark sbrand-dark" src="/static/brand/logo-dark.svg" alt="" width="24" height="24"><img class="sbrand-mark sbrand-light" src="/static/brand/logo-light.svg" alt="" width="24" height="24"><span>Bible<em>ome</em></span></a>
       <div class="ombox">
         <input id="omni" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search verses, Strong's (G26 / H7225), or books...">
         <div id="omnisug" role="listbox"></div>

@@ -155,6 +155,35 @@ class TestBibleomeCore(unittest.TestCase):
         self.assertEqual(bad_script.status_code, 422)
         self.assertTrue(any("foreign-script" in e for e in bad_script.json()["detail"]["errors"]))
 
+        # Reject non-string layer_notes fields (e.g. list emitted by LLM)
+        with open(os.path.join(FIXTURES_DIR, "oia_sample_en.json"), encoding="utf-8") as f:
+            bad_ln = json.load(f)
+        bad_ln["layer_notes"] = {"cues": ["not", "a", "string"]}
+        r_ln = self.client.post("/api/oia/import", json={"passage_id": 17956, "lang": "en", "content": bad_ln})
+        self.assertEqual(r_ln.status_code, 422)
+        self.assertTrue(any("layer_notes.cues" in e for e in r_ln.json()["detail"]["errors"]))
+
+        # Multi-version OIA preservation & switching via ?oia_id=
+        with open(os.path.join(FIXTURES_DIR, "oia_sample_en.json"), encoding="utf-8") as f:
+            v2_sample = json.load(f)
+        v2_sample["meta"]["title"] = "Updated Gateway Study Title"
+        r2 = self.client.post("/api/oia/import", json={
+            "passage_id": 17956, "lang": "en", "model": "gateway-v2", "content": v2_sample,
+        })
+        self.assertEqual(r2.status_code, 200)
+        rg_latest = self.client.get("/api/oia/17956?lang=en").json()
+        self.assertEqual(rg_latest["content"]["meta"]["title"], "Updated Gateway Study Title")
+        self.assertEqual(len(rg_latest["versions"]), 2)
+        old_id = rg_latest["versions"][-1]["oia_id"]
+        rg_old = self.client.get(f"/api/oia/17956?lang=en&oia_id={old_id}").json()
+        self.assertNotEqual(rg_old["content"]["meta"]["title"], "Updated Gateway Study Title")
+
+        # Brand SVG assets served cleanly
+        for asset in ("logo-dark.svg", "logo-light.svg", "favicon-dark.svg", "favicon-light.svg"):
+            ra = self.client.get(f"/static/brand/{asset}")
+            self.assertEqual(ra.status_code, 200)
+            self.assertIn("<svg", ra.text)
+
     def test_optional_vectors_degrade_and_activate(self) -> None:
         # Without vectors -> lexical search works
         r1 = self.client.get("/api/search?q=beginning&translation=web")

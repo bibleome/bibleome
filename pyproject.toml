@@ -45,6 +45,7 @@ bibleome = [
     "seed/*.json",
     "schemas/*.json",
     "web/*",
+    "web/brand/*",
     "web/locales/*.json",
 ]
 

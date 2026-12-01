@@ -125,6 +125,15 @@ def validate_oia_payload(data: Any, lang: str | None = None) -> tuple[bool, list
                     if not isinstance(s.get(k), int):
                         errors.append(f"segments[{i}].{k} must be an integer")
 
+    if "layer_notes" in data and data["layer_notes"] is not None:
+        ln = data["layer_notes"]
+        if not isinstance(ln, dict):
+            errors.append("layer_notes must be an object")
+        else:
+            for k in ("cues", "seven", "repeats"):
+                if k in ln and ln[k] is not None and not isinstance(ln[k], str):
+                    errors.append(f"layer_notes.{k} must be a string")
+
     if "allusion_notes" in data and data["allusion_notes"] is not None:
         if not isinstance(data["allusion_notes"], list):
             errors.append("allusion_notes must be a list")
