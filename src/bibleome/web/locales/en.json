@@ -28,6 +28,8 @@
   "oia_sub": "Observe the text first, then inspect scholarly & OIA layers",
   "oia_empty": "No external OIA JSON has been imported for this passage yet. Below are the deterministic mechanical Observation layers computed directly from Hebrew/Greek morphology and cross-references.",
   "oia_import_tip": "Import vendor-neutral OIA JSON v1 from any AI or scholar via POST /api/oia/import (schema: bibleome.org/schemas/oia-v1.schema.json).",
+  "oia_insight": "Key Insight",
+  "oia_hashtags": "Topics",
   "oia_obs": "Observation",
   "oia_theses": "Interpretive Theses",
   "oia_tensions": "Scholarly Tensions",

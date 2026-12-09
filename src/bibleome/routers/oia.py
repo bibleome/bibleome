@@ -28,6 +28,115 @@ def get_oia_schema():
     return load_oia_schema()
 
 
+@router.get("/hashtags")
+def list_oia_hashtags(
+    request: Request,
+    lang: str | None = Query(None),
+    slug: str | None = Query(None),
+    limit: int = Query(50, ge=1, le=500),
+):
+    """Aggregate or filter curated hashtags across imported OIA studies."""
+    db = request.app.state.db
+    params: list[Any] = []
+    where = ""
+    if lang:
+        where = "WHERE o.lang=?"
+        params.append(lang)
+    rows = db.query_all(
+        f"""
+        SELECT o.oia_id, o.passage_id, o.lang, o.content_json,
+               p.book_no, p.chapter, p.v_start, p.v_end, p.title_json
+        FROM passage_oia o
+        LEFT JOIN passages p ON p.passage_id = o.passage_id
+        {where}
+        ORDER BY o.oia_id DESC
+        """,
+        tuple(params),
+    )
+    # Keep latest oia_id per (passage_id, lang)
+    seen: set[tuple[int, str]] = set()
+    latest_rows: list[dict[str, Any]] = []
+    for r in rows:
+        key = (int(r["passage_id"]), str(r["lang"]))
+        if key in seen:
+            continue
+        seen.add(key)
+        latest_rows.append(r)
+
+    if slug:
+        target = slug.strip().lower()
+        matches: list[dict[str, Any]] = []
+        tag_meta: dict[str, str] = {"slug": target, "label": target, "category": ""}
+        for r in latest_rows:
+            try:
+                content = json.loads(r["content_json"])
+            except Exception:
+                continue
+            for ht in content.get("hashtags") or []:
+                if not isinstance(ht, dict):
+                    continue
+                if str(ht.get("slug", "")).strip().lower() == target:
+                    tag_meta["label"] = str(ht.get("label") or tag_meta["label"])
+                    tag_meta["category"] = str(ht.get("category") or tag_meta["category"])
+                    meta = content.get("meta") or {}
+                    p_title = ""
+                    if r.get("title_json"):
+                        try:
+                            tj = json.loads(r["title_json"])
+                            p_title = tj.get(r["lang"]) or tj.get("en") or next(iter(tj.values()), "")
+                        except Exception:
+                            p_title = ""
+                    matches.append(
+                        {
+                            "passage_id": int(r["passage_id"]),
+                            "lang": r["lang"],
+                            "title": meta.get("title") or p_title,
+                            "book_no": r.get("book_no"),
+                            "chapter": r.get("chapter"),
+                            "v_start": r.get("v_start"),
+                            "v_end": r.get("v_end"),
+                            "why": ht.get("why") or "",
+                        }
+                    )
+                    break
+        return {
+            "slug": tag_meta["slug"],
+            "label": tag_meta["label"],
+            "category": tag_meta["category"],
+            "count": len(matches),
+            "passages": matches[:limit],
+        }
+
+    buckets: dict[str, dict[str, Any]] = {}
+    for r in latest_rows:
+        try:
+            content = json.loads(r["content_json"])
+        except Exception:
+            continue
+        for ht in content.get("hashtags") or []:
+            if not isinstance(ht, dict):
+                continue
+            s = str(ht.get("slug") or "").strip().lower()
+            if not s:
+                continue
+            b = buckets.get(s)
+            if not b:
+                b = {
+                    "slug": s,
+                    "label": str(ht.get("label") or s),
+                    "category": str(ht.get("category") or ""),
+                    "count": 0,
+                    "sample_passage_ids": [],
+                }
+                buckets[s] = b
+            b["count"] += 1
+            if len(b["sample_passage_ids"]) < 5:
+                b["sample_passage_ids"].append(int(r["passage_id"]))
+
+    tags = sorted(buckets.values(), key=lambda x: (-x["count"], x["slug"]))[:limit]
+    return {"total_passages": len(latest_rows), "tags": tags}
+
+
 @router.get("/{passage_id}")
 def get_oia(
     passage_id: int,

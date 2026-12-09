@@ -125,6 +125,35 @@ def validate_oia_payload(data: Any, lang: str | None = None) -> tuple[bool, list
                     if not isinstance(s.get(k), int):
                         errors.append(f"segments[{i}].{k} must be an integer")
 
+    if "insight" in data and data["insight"] is not None:
+        ins = data["insight"]
+        if not isinstance(ins, dict):
+            errors.append("insight must be an object")
+        else:
+            if not isinstance(ins.get("body"), str) or not ins["body"].strip():
+                errors.append("insight.body must be a non-empty string")
+            sup = ins.get("support")
+            if sup is not None:
+                if not isinstance(sup, list):
+                    errors.append("insight.support must be a list")
+                else:
+                    for j, c in enumerate(sup):
+                        _check_bcv(c, f"insight.support[{j}]", errors)
+
+    if "hashtags" in data and data["hashtags"] is not None:
+        hts = data["hashtags"]
+        if not isinstance(hts, list):
+            errors.append("hashtags must be a list")
+        else:
+            for i, ht in enumerate(hts):
+                if not isinstance(ht, dict):
+                    errors.append(f"hashtags[{i}] must be an object")
+                    continue
+                if not isinstance(ht.get("slug"), str) or not ht["slug"].strip():
+                    errors.append(f"hashtags[{i}].slug must be a non-empty string")
+                if "label" in ht and ht["label"] is not None and not isinstance(ht["label"], str):
+                    errors.append(f"hashtags[{i}].label must be a string")
+
     if "layer_notes" in data and data["layer_notes"] is not None:
         ln = data["layer_notes"]
         if not isinstance(ln, dict):

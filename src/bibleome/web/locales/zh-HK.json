@@ -28,6 +28,8 @@
   "oia_sub": "先自己觀察原文同經文結構，再參考 OIA 解釋候選",
   "oia_empty": "呢段暫時未匯入外部 OIA JSON 筆記。以下先列出系統由希伯來／希臘原文詞根同學者交叉引用直接計算嘅機械觀察層（Observation）。",
   "oia_import_tip": "任何 AI 或學者都可以透過 POST /api/oia/import 匯入符合 OIA JSON Schema v1 嘅研經筆記。",
+  "oia_insight": "核心洞見（Insight）",
+  "oia_hashtags": "主題標籤",
   "oia_obs": "觀察（Observation）",
   "oia_theses": "解釋命題（Interpretation）",
   "oia_tensions": "多傳統張力（Tensions）",

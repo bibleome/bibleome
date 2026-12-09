@@ -319,6 +319,75 @@ class TestBibleomeCore(unittest.TestCase):
         self.assertEqual(r_oia2["inserted"], 0)
         self.assertEqual(r_oia2["updated"], 1)
 
+    def test_v040_oia_insight_hashtags_and_explorer(self) -> None:
+        with open(os.path.join(FIXTURES_DIR, "oia_sample_zh.json"), encoding="utf-8") as f:
+            payload = json.load(f)
+
+        payload["insight"] = {
+            "body": "耶穌以無條件的愛作核心標記，使信徒的身份建立在彼此相愛之中。",
+            "support": [{"b": 43, "c": 3, "v": 16}],
+        }
+        payload["hashtags"] = [
+            {
+                "slug": "love-and-grace",
+                "label": "愛與恩典",
+                "category": "spiritual-tension",
+                "source": "insight",
+                "why": "直接對應核心救贖應許。",
+                "is_canonical": True,
+            },
+            {
+                "slug": "identity-in-christ",
+                "label": "基督裡的身份",
+                "category": "relational",
+                "source": "application",
+                "why": "塑造門徒群體的自我認知。",
+                "is_canonical": True,
+            },
+        ]
+
+        # Validate both lightweight validator and full JSON Schema v1
+        ok, errs = validate_oia_payload(payload, lang="zh-HK")
+        self.assertTrue(ok, errs)
+        try:
+            import jsonschema
+            jsonschema.validate(instance=payload, schema=load_oia_schema())
+        except ImportError:
+            pass
+
+        # Reject malformed insight / hashtags
+        bad_ins = json.loads(json.dumps(payload))
+        bad_ins["insight"]["support"] = [{"b": 99, "c": 1, "v": 1}]
+        ok_bad, errs_bad = validate_oia_payload(bad_ins, lang="zh-HK")
+        self.assertFalse(ok_bad)
+        self.assertTrue(any("insight.support" in e for e in errs_bad))
+
+        bad_ht = json.loads(json.dumps(payload))
+        bad_ht["hashtags"] = [{"slug": "", "label": "空標籤"}]
+        ok_ht, errs_ht = validate_oia_payload(bad_ht, lang="zh-HK")
+        self.assertFalse(ok_ht)
+        self.assertTrue(any("hashtags[0].slug" in e for e in errs_ht))
+
+        # Import and query /api/oia/hashtags summary + drill-down
+        r_imp = self.client.post(
+            "/api/oia/import",
+            json={"passage_id": 18255, "lang": "zh-HK", "model": "test-v10", "schema_ver": "v1", "content": payload},
+        )
+        self.assertEqual(r_imp.status_code, 200, r_imp.text)
+
+        r_tags = self.client.get("/api/oia/hashtags", params={"lang": "zh-HK"})
+        self.assertEqual(r_tags.status_code, 200)
+        body = r_tags.json()
+        slugs = [t["slug"] for t in body["tags"]]
+        self.assertIn("love-and-grace", slugs)
+        self.assertIn("identity-in-christ", slugs)
+
+        r_slug = self.client.get("/api/oia/hashtags", params={"lang": "zh-HK", "slug": "love-and-grace"})
+        self.assertEqual(r_slug.status_code, 200)
+        sbody = r_slug.json()
+        self.assertEqual(sbody["count"], 1)
+        self.assertEqual(sbody["passages"][0]["passage_id"], 18255)
+
 
 if __name__ == "__main__":
     unittest.main()

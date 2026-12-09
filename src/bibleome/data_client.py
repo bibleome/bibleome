@@ -11,12 +11,13 @@ import tempfile
 import urllib.request
 from typing import Any
 
+from . import __version__
 from .db import BibleomeDB
 from .oia import validate_oia_payload
 from .schema import ensure_schema
 
 DEFAULT_MANIFEST_URL = "https://raw.githubusercontent.com/bibleome/bibleome-data/main/manifest.json"
-USER_AGENT = "bibleome-cli/0.3.0"
+USER_AGENT = f"bibleome-cli/{__version__}"
 
 
 def _read_bytes_from_source(source: str) -> bytes:

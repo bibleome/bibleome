@@ -5,6 +5,7 @@
 - **Website**: [bibleome.org](https://bibleome.org)
 - **Live instance**: [bibleome.com](https://bibleome.com)
 - **Open Data Releases**: [github.com/bibleome/bibleome-data](https://github.com/bibleome/bibleome-data)
+- **HuggingFace Parquet Dataset**: [huggingface.co/datasets/bibleome/bibleome-open-data](https://huggingface.co/datasets/bibleome/bibleome-open-data)
 - **GitHub Organization**: [github.com/bibleome](https://github.com/bibleome)
 - **Optional Lamellar OIA plate** (zero-hallucination local LLM study runner): [lamellar26/lamellar-pack-bibleome](https://github.com/lamellar26/lamellar-pack-bibleome)
 

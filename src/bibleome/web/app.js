@@ -591,22 +591,36 @@
           ${c.meta && c.meta.principle ? `<div class="vtext">${esc(c.meta.principle)}</div>` : ""}
           <div class="mono" style="margin-top:4px">model: ${esc(g.oia.model)} · schema: ${esc(g.oia.schema_ver)}</div></div>`;
 
+        if (c.insight && c.insight.body) {
+          h += `<h3>${esc(T("oia_insight"))}</h3>` +
+            `<div class="item"><div>${esc(c.insight.body)}</div>${fmtRefs(c.insight.support || c.insight.refs)}</div>`;
+        }
+        if ((c.hashtags || []).length) {
+          h += `<h3>${esc(T("oia_hashtags"))}</h3><div class="item">` +
+            c.hashtags
+              .map((ht) => `<span class="chip ok" title="${esc(ht.why || ht.category || "")}">#${esc(ht.label || ht.slug)}</span>`)
+              .join(" ") +
+            `</div>`;
+        }
         if ((c.observations || []).length) {
           h += `<h3>${esc(T("oia_obs"))}</h3>` +
-            c.observations.map((o) => `<div class="item"><div>${esc(o.text || o.point || "")}</div>${fmtRefs(o.refs)}</div>`).join("");
+            c.observations.map((o) => `<div class="item"><div>${esc(o.point || o.text || "")}</div>${fmtRefs(o.support || o.refs)}</div>`).join("");
         }
         if ((c.theses || []).length) {
           h += `<h3>${esc(T("oia_theses"))}</h3>` +
-            c.theses.map((t) => `<div class="item"><div>${esc(t.claim || t.text || "")}</div>${fmtRefs(t.refs)}</div>`).join("");
+            c.theses.map((t) => `<div class="item"><div>${esc(t.claim || t.text || "")}</div>${fmtRefs(t.support || t.refs)}</div>`).join("");
         }
         if ((c.tensions || []).length) {
           h += `<h3>${esc(T("oia_tensions"))}</h3>` +
             c.tensions
               .map(
                 (t) =>
-                  `<div class="item"><b>${esc(t.question || t.topic || "")}</b>` +
-                  (t.views || [])
-                    .map((vw) => `<div class="vtext">· <b>${esc(vw.tradition || vw.label || "")}</b>: ${esc(vw.summary || vw.view || "")}</div>`)
+                  `<div class="item"><b>${esc(t.issue || t.question || t.topic || "")}</b>` +
+                  (t.positions || t.views || [])
+                    .map(
+                      (vw) =>
+                        `<div class="vtext">· <b>${esc(vw.tradition || vw.label || "")}</b>: ${esc(vw.reading || vw.summary || vw.view || "")} ${fmtRefs(vw.support || vw.refs)}</div>`
+                    )
                     .join("") +
                   `</div>`
               )
@@ -617,15 +631,15 @@
             c.glossary
               .map(
                 (gl) =>
-                  `<div class="item"><span class="gk">${esc(gl.term || gl.original || "")}</span> ` +
+                  `<div class="item"><span class="gk">${esc(gl.orig || gl.term || gl.original || "")}</span> ` +
                   (gl.strong ? `<button class="chip ok" type="button" data-strong="${esc(gl.strong)}">${esc(gl.strong)}</button>` : "") +
-                  `<div class="vtext">${esc(gl.meaning || gl.note || "")}</div></div>`
+                  `<div class="vtext">${esc(gl.gloss || gl.zh || gl.meaning || gl.note || "")}</div></div>`
               )
               .join("");
         }
         if ((c.applications || []).length) {
           h += `<h3>${esc(T("oia_apps"))}</h3>` +
-            c.applications.map((a) => `<div class="item"><div>${esc(a.prompt || a.text || "")}</div>${fmtRefs(a.refs)}</div>`).join("");
+            c.applications.map((a) => `<div class="item"><div>${esc(a.question || a.prompt || a.text || "")}</div>${fmtRefs(a.support || a.refs)}</div>`).join("");
         }
       } else {
         h += `<div class="scripture"><div class="note">${esc(T("oia_empty"))}</div><div class="mono">${esc(T("oia_import_tip"))}</div></div>`;

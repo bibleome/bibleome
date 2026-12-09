@@ -28,6 +28,8 @@
   "oia_sub": "まず本文を観察し、次にOIAノートを参照",
   "oia_empty": "この段落にはまだ外部OIA JSONがインポートされていません。原語形態素と相互参照から算出した観察データのみ表示しています。",
   "oia_import_tip": "POST /api/oia/import でOIA JSON Schema v1準拠ノートを取り込めます。",
+  "oia_insight": "核心の洞察 (Insight)",
+  "oia_hashtags": "トピックタグ",
   "oia_obs": "観察 (Observation)",
   "oia_theses": "解釈命題 (Interpretation)",
   "oia_tensions": "解釈上の緊張関係",
