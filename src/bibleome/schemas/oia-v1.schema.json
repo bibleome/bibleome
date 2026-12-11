@@ -21,7 +21,9 @@
         "title": { "type": "string", "minLength": 1 },
         "principle": { "type": "string", "minLength": 1 },
         "principle_type": { "type": "string" },
-        "sensitive": { "type": "integer", "enum": [0, 1] }
+        "sensitive": { "type": "integer", "enum": [0, 1] },
+        "genre_frame": { "type": "string", "description": "Optional genre-aware reading frame for the passage" },
+        "literary_unit_role": { "type": "string", "description": "Optional macro-structural role within the surrounding book or pericope" }
       }
     },
     "observations": {
@@ -120,6 +122,7 @@
         "required": ["question", "support"],
         "properties": {
           "for_whom": { "type": "string" },
+          "bridge": { "type": "string", "description": "Optional ancient-to-modern cultural or social-mechanism bridge" },
           "question": { "type": "string", "minLength": 1 },
           "support": {
             "type": "array",
@@ -153,6 +156,20 @@
           "source": { "type": "string" },
           "why": { "type": "string" },
           "is_canonical": { "type": "boolean" }
+        }
+      }
+    },
+    "reading_lens": { "type": "string", "description": "Optional cognitive reading lens cue for close observation" },
+    "parallel_comparison": { "type": "string", "description": "Optional Synoptic or canonical parallel comparison note" },
+    "context_insight": {
+      "type": "object",
+      "description": "Optional Layer I-2 historical, geographical, cultural, and archaeological background synthesis",
+      "properties": {
+        "background_lens": { "type": "string" },
+        "misreading_cleared": { "type": "string" },
+        "source_tags": {
+          "type": "array",
+          "items": { "type": "string" }
         }
       }
     },
